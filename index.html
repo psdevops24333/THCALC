@@ -11,8 +11,9 @@
             display: flex; 
             justify-content: center; 
             align-items: center; 
-            height: 100vh; 
+            min-height: 100vh; 
             margin: 0; 
+            padding: 20px 0; /* เพิ่ม padding เผื่อหน้าจอมือถือเล็ก */
         }
         .container { 
             background: white; 
@@ -20,7 +21,8 @@
             border-radius: 12px; 
             box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
             width: 100%; 
-            max-width: 380px; /* ขยายขนาดกล่องเล็กน้อยเพื่อให้หัวข้อแสดงผลสวยงาม */
+            max-width: 380px; 
+            box-sizing: border-box;
         }
         h2 { text-align: center; color: #1a73e8; margin-top: 0; font-size: 20px; line-height: 1.4; }
         label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
@@ -57,8 +59,26 @@
         .result-box p { margin: 6px 0; color: #333; font-size: 15px;}
         .label-blue { font-weight: bold; color: #1a73e8; font-size: 16px; }
         .highlight { font-weight: bold; color: #333; font-size: 18px;}
-        /* เน้นตัวเลขยอดที่ร้านค้าต้องกดให้ใหญ่และเด่นชัดขึ้น */
         .highlight-large { font-weight: bold; color: #d93025; font-size: 32px; } 
+        
+        /* ส่วนของ Donate */
+        .donate-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+        }
+        .donate-section h3 {
+            color: #555;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .donate-section img {
+            max-width: 200px; /* จำกัดขนาดรูปไม่ให้ใหญ่เกินไป */
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
     </style>
 </head>
 <body>
@@ -66,7 +86,7 @@
     <div class="container">
         <h2>ไทยช่วยไทย 60/40<br><span style="font-size: 14px; color: #555; font-weight: normal;">คำนวณจากยอดเหลือใน Application เป๋าตัง</span></h2>
         
-        <label for="govBalance">ยอดเงินในเป๋าตัง (บาท):</label>
+        <label for="govBalance">ยอดเงินรัฐบาลที่เหลืออยู่ (บาท):</label>
         <input type="number" id="govBalance" placeholder="เช่น 62" min="0">
         
         <button onclick="calculateMaxSpend()">คำนวณยอดที่ต้องจ่าย</button>
@@ -80,29 +100,30 @@
             <p>เงินที่เราต้องจ่าย:</p>
             <p><span id="userPay" class="highlight">0.00</span> บาท</p>
         </div>
+
+        <!-- เพิ่มส่วน Donate ด้านล่าง -->
+        <div class="donate-section">
+            <h3>Donate สนับสนุนผู้พัฒนา</h3>
+            <img src="QRcode.jpg" alt="Donate QR Code PromptPay">
+        </div>
     </div>
 
     <script>
         function calculateMaxSpend() {
-            // ดึงค่าจากช่อง Input
             const govBalanceInput = document.getElementById('govBalance').value;
             const govBalance = parseFloat(govBalanceInput);
 
-            // ตรวจสอบความถูกต้องของตัวเลข
             if (isNaN(govBalance) || govBalance < 0) {
                 alert("กรุณากรอกตัวเลขยอดเงินให้ถูกต้องครับ");
                 return;
             }
             
-            // คำนวณยอดรวม และยอดที่เราต้องจ่าย
             const totalPrice = govBalance / 0.60;
             const userPay = totalPrice * 0.40;
 
-            // แสดงผลลัพธ์พร้อมจัดรูปแบบตัวเลข (ทศนิยม 2 ตำแหน่ง)
             document.getElementById('totalPrice').innerText = totalPrice.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('userPay').innerText = userPay.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             
-            // แสดงกล่องผลลัพธ์
             document.getElementById('resultBox').style.display = 'block';
         }
     </script>
