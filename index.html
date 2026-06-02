@@ -1,1 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไทยช่วยไทย 60/40</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 380px; /* ขยายขนาดกล่องเล็กน้อยเพื่อให้หัวข้อแสดงผลสวยงาม */
+        }
+        h2 { text-align: center; color: #1a73e8; margin-top: 0; font-size: 20px; line-height: 1.4; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+        }
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #1a73e8; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background-color 0.3s;
+        }
+        button:hover { background-color: #1557b0; }
+        .result-box { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background-color: #e8f0fe; 
+            border-radius: 8px; 
+            border-left: 5px solid #1a73e8;
+            display: none; 
+        }
+        .result-box p { margin: 6px 0; color: #333; font-size: 15px;}
+        .label-blue { font-weight: bold; color: #1a73e8; font-size: 16px; }
+        .highlight { font-weight: bold; color: #333; font-size: 18px;}
+        /* เน้นตัวเลขยอดที่ร้านค้าต้องกดให้ใหญ่และเด่นชัดขึ้น */
+        .highlight-large { font-weight: bold; color: #d93025; font-size: 32px; } 
+    </style>
+</head>
+<body>
 
+    <div class="container">
+        <h2>ไทยช่วยไทย 60/40<br><span style="font-size: 14px; color: #555; font-weight: normal;">คำนวณจากยอดเหลือใน Application เป๋าตัง</span></h2>
+        
+        <label for="govBalance">ยอดเงินในเป๋าตัง (บาท):</label>
+        <input type="number" id="govBalance" placeholder="เช่น 62" min="0">
+        
+        <button onclick="calculateMaxSpend()">คำนวณยอดที่ต้องจ่าย</button>
+
+        <div class="result-box" id="resultBox">
+            <p class="label-blue">ยอดเงินที่ให้ร้านค้ากดให้เราสแกน:</p>
+            <p style="margin: 10px 0;"><span id="totalPrice" class="highlight-large">0.00</span> <span style="font-size: 18px; font-weight: bold; color: #d93025;">บาท</span></p>
+            
+            <hr style="border: 0; border-top: 1px solid #ccc; margin: 15px 0;">
+            
+            <p>เงินที่เราต้องจ่าย:</p>
+            <p><span id="userPay" class="highlight">0.00</span> บาท</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateMaxSpend() {
+            // ดึงค่าจากช่อง Input
+            const govBalanceInput = document.getElementById('govBalance').value;
+            const govBalance = parseFloat(govBalanceInput);
+
+            // ตรวจสอบความถูกต้องของตัวเลข
+            if (isNaN(govBalance) || govBalance < 0) {
+                alert("กรุณากรอกตัวเลขยอดเงินให้ถูกต้องครับ");
+                return;
+            }
+            
+            // คำนวณยอดรวม และยอดที่เราต้องจ่าย
+            const totalPrice = govBalance / 0.60;
+            const userPay = totalPrice * 0.40;
+
+            // แสดงผลลัพธ์พร้อมจัดรูปแบบตัวเลข (ทศนิยม 2 ตำแหน่ง)
+            document.getElementById('totalPrice').innerText = totalPrice.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('userPay').innerText = userPay.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            
+            // แสดงกล่องผลลัพธ์
+            document.getElementById('resultBox').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
